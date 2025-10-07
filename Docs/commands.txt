@@ -1,0 +1,12 @@
+Powershell dotnet --info
+
+# ASP.NET Core Web API =========
+
+In Folder > Shift + Right-Click > Open PowerShell from here
+dotnet new webapi -n Restaurants.API --no-openapi -controllers
+
+dotnet new sln
+
+dotnet sln add ./src/Restaurants.API
+
+#=========

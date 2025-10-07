@@ -1,0 +1,58 @@
+@host = https://localhost
+@port = 7005
+@Restaurants.API_HostAddress = https://localhost:7005
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/
+Accept: application/json
+Guild: {{$guid}}
+LocalDate: {{$datetime iso8601}}
+Random-init: {{$randomInt}}
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast/
+Content-Type: application/json
+
+{
+  "email": "test@test.com"
+}
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/
+Accept: application/json
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/example
+Accept: application/json
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/currentDay
+Accept: application/json
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/weatherforecast/23/currentDay?max=2
+Accept: application/json
+Guild: {{$guid}}
+LocalDate: {{$datetime iso8601}}
+Random-init: {{$randomInt}}
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast
+Content-Type: application/json
+
+"UserName"
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/weatherforecast/generate?count=3
+Content-Type: application/json
+
+{
+  "Min": 1,
+  "Max": 5
+}
