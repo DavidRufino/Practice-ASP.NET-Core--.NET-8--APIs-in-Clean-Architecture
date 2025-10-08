@@ -8,9 +8,14 @@ using System.Threading.Tasks;
 
 namespace Restaurants.Infrastructure.Persistences
 {
-    // Criando banco de dados 
+    // Classe responsável pela criação e configuração do banco de dados da aplicação.
+    // Essa classe herda de DbContext, fornecendo acesso às entidades e controle de persistência de dados.
     internal class RestaurantsDbContext : DbContext
     {
+        // Construtor que recebe as opções de configuração do contexto (como string de conexão e provedores de banco).
+        // A instância pode ser criada tanto manualmente quanto injetada via Dependency Injection.
+        // Exemplo de uso alternativo:
+        // internal class RestaurantsDbContext(DbContextOptions<RestaurantsDbContext> options) : DbContext(options)
         public RestaurantsDbContext(DbContextOptions<RestaurantsDbContext> options) : base(options)
         {
 

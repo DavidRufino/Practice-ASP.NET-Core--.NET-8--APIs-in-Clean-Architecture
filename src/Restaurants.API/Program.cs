@@ -1,5 +1,7 @@
-using Restaurants.API.Controllers;
+//using Restaurants.API.Controllers;
+using Restaurants.Application.Extensions;
 using Restaurants.Infrastructure.Extensions;
+using Restaurants.Infrastructure.Seeders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,12 +16,8 @@ builder.Services.AddControllers();
 // --------------------------------------------------------
 // Scoped Service Registration
 // --------------------------------------------------------
-// AddScoped<TInterface, TImplementation>() means:
-// - A new instance of TImplementation is created once per HTTP request.
-// - That same instance is shared throughout the duration of that request.
-// In this example:
-// Whenever the app needs an IWeatherForecastService, it will receive a WeatherForecastService.
-builder.Services.AddScoped<IWeatherForecastService, WeatherForecastService>();
+
+builder.Services.AddApplication();
 
 // --------------------------------------------------------
 // Infrastructure Layer Registration
@@ -34,6 +32,15 @@ builder.Services.AddInfrastructure(builder.Configuration);
 // Build the Application
 // --------------------------------------------------------
 var app = builder.Build();
+
+// --------------------------------------------------------
+// Database seeding logic before app starts handling requests
+// --------------------------------------------------------
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<IRestaurantSeeder>();
+    await seeder.Seed(); // Ensures data is in the DB before serving requests
+}
 
 // --------------------------------------------------------
 // Configure the HTTP Request Pipeline (Middlewares)
