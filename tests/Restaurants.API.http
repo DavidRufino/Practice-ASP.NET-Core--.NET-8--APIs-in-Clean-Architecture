@@ -1,0 +1,11 @@
+@host = https://localhost
+@port = 7005
+@Restaurants.API_HostAddress = https://localhost:7005
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants/1
+Accept: application/json
+Guild: {{$guid}}
+LocalDate: {{$datetime iso8601}}
+Random-init: {{$randomInt}}
+
+###

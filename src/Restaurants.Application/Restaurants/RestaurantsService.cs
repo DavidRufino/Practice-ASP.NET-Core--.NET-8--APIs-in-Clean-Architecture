@@ -29,5 +29,12 @@ namespace Restaurants.Application.Restaurants
             var restaurants = await _restaurantsRepository.GetAllAsync();
             return restaurants;
         }
+
+        public async Task<Restaurant?> GetRestaurantsByIdAsync(int id)
+        {
+            this._logger.LogInformation($"[RestaurantsService] GetRestaurantsByIdAsync Getting Restaurant {id}");
+            var restaurants = await _restaurantsRepository.GetByIdAsync(id);
+            return restaurants;
+        }
     }
 }

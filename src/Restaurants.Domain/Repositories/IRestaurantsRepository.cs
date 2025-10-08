@@ -14,5 +14,7 @@ namespace Restaurants.Domain.Repositories
         // Async method to get all restaurants from the data store.
         // Returns a list of Restaurant domain entities.
         Task<IEnumerable<Restaurant>> GetAllAsync();
+
+        Task<Restaurant?> GetByIdAsync(int id);
     }
 }

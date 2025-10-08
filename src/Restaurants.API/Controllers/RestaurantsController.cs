@@ -9,7 +9,7 @@ namespace Restaurants.API.Controllers
     public class RestaurantsController : ControllerBase
     {
         private readonly IRestaurantsService _restaurantsService;
-        
+
         public RestaurantsController(IRestaurantsService restaurantsService)
         {
             this._restaurantsService = restaurantsService;
@@ -19,6 +19,16 @@ namespace Restaurants.API.Controllers
         public async Task<IActionResult> GetAll()
         {
             var restaurants = await this._restaurantsService.GetAllRestaurantsAsync();
+            return Ok(restaurants);
+        }
+
+        [HttpGet]
+        [Route("{id}")]
+        public async Task<IActionResult> GetById([FromRoute] int id)
+        {
+            var restaurants = await this._restaurantsService.GetRestaurantsByIdAsync(id);
+            if (restaurants is null) return NotFound();
+
             return Ok(restaurants);
         }
     }
